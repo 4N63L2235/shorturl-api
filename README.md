@@ -1,21 +1,83 @@
 # ShortURL API
 
-API REST desarrollada con Java 21 y Spring Boot 3.5.7. Proyecto de portafolio Backend Junior.
+API REST para acortar enlaces y administrar las visitas recibidas por cada URL.
 
-## Tecnologías
-- Java 21 / Spring Boot
-- Spring Web, Spring Data JPA y Bean Validation
+Proyecto desarrollado como parte de mi portafolio profesional Backend Java.
+
+## Tecnologías utilizadas
+
+- Java 21
+- Spring Boot 3.5.7
+- Spring Web
+- Spring Data JPA
+- Bean Validation
 - MySQL
 - Swagger / OpenAPI
+- Maven
 
-## Configuración
-1. Crea una base de datos MySQL (el proyecto también puede crearla si el usuario tiene permisos): `shorturl_db`.
-2. Configura variables de entorno `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`, o edita `src/main/resources/application.properties`.
-3. Ejecuta `mvn spring-boot:run`.
-4. Abre Swagger en `http://localhost:8080/swagger-ui.html`.
+## Funcionalidades
+
+- Crear enlaces cortos.
+- Consultar los enlaces registrados.
+- Consultar enlaces mediante su código.
+- Redireccionar al destino original.
+- Registrar el número de visitas de cada enlace.
+
+## Requisitos
+
+- Java JDK 21.
+- MySQL 8 o superior.
+- Maven.
+
+## Configuración e instalación
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/4N63L2235/shorturl-api.git
+   ```
+
+2. Entrar al directorio:
+
+   ```bash
+   cd shorturl-api
+   ```
+
+3. Configurar las variables de entorno:
+
+   - `DB_URL`: dirección de conexión a MySQL.
+   - `DB_USERNAME`: usuario de MySQL.
+   - `DB_PASSWORD`: contraseña de MySQL.
+
+   La configuración predeterminada utiliza la base de datos `shorturl_db`.
+
+4. Ejecutar el proyecto:
+
+   ```bash
+   mvn spring-boot:run
+   ```
+
+5. Abrir la documentación Swagger:
+
+   http://localhost:8080/swagger-ui/index.html
 
 ## Endpoints principales
-POST /api/links · GET /api/links · GET /api/links/{code} · GET /api/links/{code}/visit
 
-## Nota
-La versión inicial usa `spring.jpa.hibernate.ddl-auto=update` para facilitar la demostración local. Para producción se recomienda migraciones con Flyway, autenticación, auditoría y configuración segura de secretos.
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | `/api/links` | Crear enlace corto |
+| GET | `/api/links` | Consultar enlaces |
+| GET | `/api/links/{code}` | Consultar enlace por código |
+| GET | `/api/links/{code}/visit` | Registrar visita y redireccionar |
+
+## Base de datos
+
+MySQL almacena los enlaces registrados y su número de visitas.
+
+La estructura se administra mediante Spring Data JPA e Hibernate.
+
+## Autor
+
+Desarrollado por **Ángel Adolfo Mis Cahuich**.
+
+Proyecto de práctica profesional orientado al desarrollo Backend con Java y Spring Boot.
